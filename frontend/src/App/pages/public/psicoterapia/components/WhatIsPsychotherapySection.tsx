@@ -4,7 +4,7 @@ export function WhatIsPsychotherapySection() {
       <div className="psico-what-inner">
         <img
           className="psico-what-image psico-reveal"
-          src="/img/psico/img-2.png"
+          src="/img/psico/o_que_e_a_psicoterapia.jpeg"
           alt="Ilustração abstrata"
           width="300"
           height="300"

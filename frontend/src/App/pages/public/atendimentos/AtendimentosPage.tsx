@@ -9,21 +9,23 @@ import { WHATSAPP_URL } from '../../../../shared/data/contact';
 const audiences = [
   {
     title: 'Adultos',
-    description: 'Um espaço para compreender o que você está vivendo, lidar com sofrimentos emocionais e construir novas possibilidades.',
+    description: 'Em determinados momentos, pode surgir a sensação de estar sobrecarregado, perdido ou repetindo situações que gostaria de compreender melhor. ' +
+      'A psicóloga online oferece um espaço de escuta e reflexão para olhar para essas experiências com mais atenção, acolhimento e autoconhecimento.',
     href: '/atendimentos/adultos',
     icon: FiUser,
     link: 'Conheça o atendimento para adultos',
   },
   {
     title: 'Adolescentes',
-    description: 'Um espaço para ser escutado em um momento de importantes transformações.',
+    description: 'A psicóloga online oferece ao adolescente um espaço próprio de escuta e acolhimento, no qual suas experiências podem ser abordadas com respeito, cuidado e reflexão, favorecendo o autoconhecimento.',
     href: '/atendimentos/adolescentes',
     icon: FiHeart,
     link: 'Conheça o atendimento para adolescentes',
   },
   {
     title: 'Casais',
-    description: 'Um espaço para o diálogo, compreensão dos conflitos e reflexão sobre a relação.',
+    description: 'A terapia de casal também pode ser realizada no formato virtual. ' +
+      'A psicóloga online oferece um espaço de escuta e acolhimento para que essas questões possam ser colocadas em palavras, favorecendo a reflexão e a compreensão da dinâmica da relação.',
     href: '/atendimentos/casais',
     icon: FiUsers,
     link: 'Conheça o atendimento para casais',
@@ -63,7 +65,7 @@ export function AtendimentosPage() {
                   </span>
                   <div>
                     <h3 className="text-lg font-semibold">{title}</h3>
-                    <p className="mt-2 max-w-2xl text-base leading-relaxed sm:text-lg">{description}</p>
+                    <p className="mt-2 text-base leading-relaxed sm:text-lg">{description}</p>
                     <Link className={`${button} mt-4`} to={href}>{link}</Link>
                   </div>
                 </article>
