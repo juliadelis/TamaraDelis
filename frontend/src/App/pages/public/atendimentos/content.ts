@@ -26,7 +26,8 @@ export const atendimentoContent: Record<Publico, AtendimentoContent> = {
     heroImage: '/img/atendimentos/hero_adultos.png',
     heroAlt: 'Mulher conversando com uma psicóloga em um consultório',
     featureTitle: 'Um espaço para olhar para sua história',
-    featureText: 'Em determinados momentos, pode surgir a sensação de estar sobrecarregado, perdido ou repetindo situações que gostaria de compreender melhor. A psicoterapia oferece um espaço para olhar para essas experiências com mais atenção.',
+    featureText: 'Em determinados momentos, pode surgir a sensação de estar sobrecarregado, perdido ou repetindo situações que gostaria de compreender melhor. ' +
+      'A psicóloga online oferece um espaço de escuta e reflexão para olhar para essas experiências com mais atenção, acolhimento e autoconhecimento.',
     featureImage,
     featureAlt,
     concernsTitle: 'Questões que podem ser trabalhadas em psicoterapia',
@@ -53,7 +54,7 @@ export const atendimentoContent: Record<Publico, AtendimentoContent> = {
     heroImage: '/img/atendimentos/hero_adolescentes.png',
     heroAlt: 'Adolescente conversando com uma psicóloga em um consultório',
     featureTitle: 'Um espaço com respeito e acolhimento',
-    featureText: 'A psicoterapia oferece ao adolescente um espaço próprio de escuta, no qual suas experiências podem ser abordadas com respeito e cuidado.',
+    featureText: 'A psicóloga online oferece ao adolescente um espaço próprio de escuta e acolhimento, no qual suas experiências podem ser abordadas com respeito, cuidado e reflexão, favorecendo o autoconhecimento.',
     featureImage,
     featureAlt,
     concernsTitle: 'Quando procurar psicoterapia para adolescentes?',
@@ -82,7 +83,8 @@ export const atendimentoContent: Record<Publico, AtendimentoContent> = {
     heroImage: '/img/atendimentos/hero_casais.png',
     heroAlt: 'Casal conversando com uma psicóloga em um consultório',
     featureTitle: 'Um espaço para compreender a dinâmica da relação',
-    featureText: 'A terapia de casal oferece um espaço para que essas questões possam ser colocadas em palavras e compreendidas dentro da dinâmica da relação.',
+    featureText: 'A terapia de casal também pode ser realizada no formato virtual. ' +
+      'A psicóloga online oferece um espaço de escuta e acolhimento para que essas questões possam ser colocadas em palavras, favorecendo a reflexão e a compreensão da dinâmica da relação.',
     featureImage,
     featureAlt,
     concernsTitle: 'O objetivo não é estabelecer quem está certo ou errado.',
