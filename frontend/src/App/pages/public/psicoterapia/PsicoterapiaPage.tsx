@@ -44,7 +44,7 @@ export function PsicoterapiaPage() {
   return (
     <div className="psico-page relative left-1/2 flex min-h-dvh w-[100vw] -translate-x-1/2 flex-col text-left">
       <meta name="description" content="Psicoterapia Psicanalítica com Tamara Delis. Um espaço para falar, pensar e compreender." />
-      <PublicMenu dark />
+      <PublicMenu cream />
       <main ref={mainRef}>
         <HeroSection />
         <WhatIsPsychotherapySection />

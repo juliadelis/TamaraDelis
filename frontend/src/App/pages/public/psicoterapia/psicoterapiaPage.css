@@ -13,11 +13,13 @@
   right: 0;
   height: 800px;
   background: linear-gradient(to bottom, #2c1810, #3d2820);
-  background-image: url('/img/psico/bg-hero.png');
-  background-size: cover;
-  background-position: center;
+  background-image: url('/img/psico/psicoterapia_cover.png');
+  background-size: contain;
+  background-position: right;
   z-index: 0;
   pointer-events: none;
+  background-repeat: no-repeat;
+  background-color: #fff0de;
 }
 
 
@@ -25,7 +27,7 @@
 /* Hero Section */
 .psico-hero {
   background: transparent;
-  color: #fff0de;
+  color: #4d5841;
   padding: 180px 48px;
   text-align: center;
   position: relative;
@@ -415,6 +417,10 @@
 }
 
 @media (max-width: 767px) {
+  .psico-page::before {
+    background-image: none;
+  }
+
   .psico-hero {
     padding: 60px 24px;
   }
