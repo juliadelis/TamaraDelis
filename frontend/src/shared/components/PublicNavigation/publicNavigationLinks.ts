@@ -5,7 +5,7 @@ export const PUBLIC_NAVIGATION_LINKS = [
   { label: 'Atendimentos', href: '/atendimentos' },
   { label: 'Dúvidas', href: '/duvidas' },
   // { label: 'Conteúdos', href: '#conteudos' },
-  { label: 'Contato', href: '#contato' },
+  { label: 'Contato', href: '/contato' },
 ] as const;
 
 export const PSICOTERAPIA_LINKS = [

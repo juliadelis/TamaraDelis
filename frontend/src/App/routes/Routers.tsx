@@ -72,6 +72,11 @@ const FaqPage = lazy(() =>
     default: module.FaqPage,
   }))
 );
+const ContactPage = lazy(() =>
+  import("../pages/public/contato/ContactPage").then((module) => ({
+    default: module.ContactPage,
+  }))
+);
 const AboutPage = lazy(() =>
   import("../pages/public/sobre-mim/AboutPage").then((module) => ({
     default: module.AboutPage,
@@ -121,6 +126,7 @@ export function routerFactory() {
         { path: "atendimentos/adolescentes", element: <Suspense fallback={null}><AtendimentoPage publico="adolescentes" /></Suspense> },
         { path: "atendimentos/casais", element: <Suspense fallback={null}><AtendimentoPage publico="casais" /></Suspense> },
         { path: "duvidas", element: <Suspense fallback={null}><FaqPage /></Suspense> },
+        { path: "contato", element: <Suspense fallback={null}><ContactPage /></Suspense> },
         { path: "politica-de-privacidade", element: <PrivacyPolicy /> },
         { path: "termos-de-servico", element: <TermsOfService /> },
       ],
