@@ -45,8 +45,6 @@
 }
 
 
-
-
 .psico-hero-text {
   margin: 20px 0 24px;
   max-width: 700px;
@@ -420,11 +418,19 @@
 
 @media (max-width: 767px) {
   .psico-page::before {
-    background-image: none;
+    background-image: url('/img/psico/cover_mobile.png');
+    background-size: contain;
+    background-position: center;
+    height: 800px;
   }
 
   .psico-hero {
     padding: 60px 24px;
+    width: 80%;
+  }
+
+  .psico-hero-inner {
+    max-width: 100%;
   }
 
   .psico-what-inner {
