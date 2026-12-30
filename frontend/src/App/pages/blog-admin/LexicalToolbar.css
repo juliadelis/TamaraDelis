@@ -89,3 +89,37 @@
   font-style: inherit;
   font-weight: inherit;
 }
+
+.lex-link-dialog {
+  margin: auto;
+  width: min(420px, 92vw);
+  padding: 22px;
+  border-radius: 14px;
+  background: white;
+  color: #2c1810;
+  font: 500 14px/1.5 'Montserrat', sans-serif;
+}
+
+.lex-link-dialog::backdrop { background: rgb(44 24 16 / 35%); }
+.lex-link-dialog label { font-weight: 700; }
+.lex-link-dialog input {
+  width: 100%;
+  margin: 10px 0 18px;
+  padding: 10px;
+  border: 1px solid #d4b8a1;
+  border-radius: 6px;
+  font-size: 16px;
+}
+.lex-link-dialog form > div {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lex-link-dialog button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #8b4513;
+  cursor: pointer;
+}
+.lex-link-dialog button[type="submit"] { background: #8b4513; color: white; }

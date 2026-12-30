@@ -2,12 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import {
   FORMAT_TEXT_COMMAND, $createParagraphNode, $getSelection, $isRangeSelection,
-  $setSelection, type RangeSelection,
+  $setSelection, $getRoot, COMMAND_PRIORITY_HIGH, KEY_DOWN_COMMAND, type RangeSelection,
 } from 'lexical';
 import { $setBlocksType } from '@lexical/selection';
 import { $isHeadingNode, $createHeadingNode, $createQuoteNode } from '@lexical/rich-text';
 import { $insertList, $isListNode, $removeList } from '@lexical/list';
-import { TOGGLE_LINK_COMMAND } from '@lexical/link';
+import { $createLinkNode, $isLinkNode, TOGGLE_LINK_COMMAND } from '@lexical/link';
+import { $createTextNode } from 'lexical';
+import { createPortal } from 'react-dom';
 import { $createCodeNode } from '@lexical/code';
 import './LexicalToolbar.css';
 
@@ -71,9 +73,47 @@ export default function LexicalToolbar() {
     [editor]
   );
 
+  const dialog = useRef<HTMLDialogElement>(null);
+  const address = useRef<HTMLInputElement>(null);
+  const linkSelection = useRef<RangeSelection | null>(null);
+  const [editingLink, setEditingLink] = useState(false);
+
   const handleLink = useCallback(() => {
-    editor.dispatchCommand(TOGGLE_LINK_COMMAND, 'https://');
+    const input = address.current;
+    if (!input || !dialog.current) return;
+    editor.getEditorState().read(() => {
+      const current = $getSelection();
+      const selection = $isRangeSelection(current) ? current : lastSelection.current;
+      linkSelection.current = selection?.clone() ?? null;
+      const node = selection?.anchor.getNode();
+      const link = node && [node, ...node.getParents()].find($isLinkNode);
+      setEditingLink(Boolean(link));
+      input.value = link?.getURL() ?? '';
+    });
+    input.setCustomValidity('');
+    dialog.current.showModal();
+    input.select();
   }, [editor]);
+
+  useEffect(() => editor.registerCommand(KEY_DOWN_COMMAND, event => {
+    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return false;
+    event.preventDefault();
+    handleLink();
+    return true;
+  }, COMMAND_PRIORITY_HIGH), [editor, handleLink]);
+
+  function applyLink(url: string | null) {
+    dialog.current?.close();
+    editor.update(() => {
+      const selection = linkSelection.current ?? $getRoot().selectEnd();
+      $setSelection(selection);
+      if (url && selection.isCollapsed() && !editingLink) {
+        selection.insertNodes([$createLinkNode(url).append($createTextNode(url))]);
+      } else {
+        editor.dispatchCommand(TOGGLE_LINK_COMMAND, url);
+      }
+    });
+  }
 
   return (
     <div className="lex-toolbar">
@@ -180,11 +220,43 @@ export default function LexicalToolbar() {
         <button
           type="button"
           className="lex-toolbar-button"
+          onMouseDown={event => event.preventDefault()}
           onClick={handleLink}
+          aria-label="Inserir ou editar link"
           title="Link (Ctrl+K)"
         >
           🔗
         </button>
+        {createPortal(
+          <dialog ref={dialog} className="lex-link-dialog" aria-label="Link">
+            <form onSubmit={event => {
+              event.preventDefault();
+              event.stopPropagation();
+              const input = address.current!;
+              const value = input.value.trim();
+              let url: URL;
+              try {
+                url = new URL(/^[a-z][a-z\d+.-]*:/i.test(value) ? value : 'https://' + value);
+                if (!['https:', 'http:', 'mailto:', 'tel:'].includes(url.protocol)) throw new Error();
+              } catch {
+                input.setCustomValidity('Informe um endereço válido, como https://exemplo.com.');
+                input.reportValidity();
+                return;
+              }
+              applyLink(url.href);
+            }}>
+              <label htmlFor="lex-link-address">Endereço do link</label>
+              <input id="lex-link-address" ref={address} required placeholder="https://exemplo.com"
+                onInput={event => event.currentTarget.setCustomValidity('')} />
+              <div>
+                {editingLink && <button type="button" onClick={() => applyLink(null)}>Remover link</button>}
+                <button type="button" onClick={() => dialog.current?.close()}>Cancelar</button>
+                <button type="submit">Aplicar</button>
+              </div>
+            </form>
+          </dialog>,
+          document.body,
+        )}
       </div>
     </div>
   );

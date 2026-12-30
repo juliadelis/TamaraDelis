@@ -1,5 +1,6 @@
 import { LexicalErrorBoundary } from '@lexical/react/LexicalErrorBoundary';
 import { ListPlugin } from '@lexical/react/LexicalListPlugin';
+import { LinkPlugin } from '@lexical/react/LexicalLinkPlugin';
 import { LexicalComposer } from '@lexical/react/LexicalComposer';
 import { RichTextPlugin } from '@lexical/react/LexicalRichTextPlugin';
 import { ContentEditable } from '@lexical/react/LexicalContentEditable';
@@ -128,6 +129,7 @@ export function LexicalEditor({ value, onChange, placeholder = 'Digite o conteú
         </div>
         <HistoryPlugin />
         <ListPlugin />
+        <LinkPlugin />
         <MarkdownShortcutPlugin transformers={TRANSFORMERS} />
         <EditorStateChangePlugin onChange={onChange} />
       </div>
