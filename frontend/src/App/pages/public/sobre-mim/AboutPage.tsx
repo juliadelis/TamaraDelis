@@ -1,3 +1,4 @@
+import { LatestPosts } from '../blog/LatestPosts';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { PublicFooter } from '../../../../shared/components/PublicFooter/PublicFooter';
 import { PublicMenu } from '../../../../shared/components/PublicMenu/PublicMenu';
@@ -111,7 +112,10 @@ export function AboutPage() {
           </div>
         </section>
       </main>
-      <div className="about-footer"><PublicFooter /></div>
+      <div className="about-footer">
+        <LatestPosts />
+        <PublicFooter />
+      </div>
     </div>
   );
 }

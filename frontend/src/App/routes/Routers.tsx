@@ -102,6 +102,26 @@ const AtendimentoPage = lazy(() =>
     default: module.AtendimentoPage,
   }))
 );
+const BlogListPage = lazy(() =>
+  import("../pages/public/blog/BlogListPage").then((module) => ({
+    default: module.BlogListPage,
+  }))
+);
+const BlogDetailPage = lazy(() =>
+  import("../pages/public/blog/BlogDetailPage").then((module) => ({
+    default: module.BlogDetailPage,
+  }))
+);
+const BlogAdminPage = lazy(() =>
+  import("../pages/blog-admin/BlogAdminPage").then((module) => ({
+    default: module.BlogAdminPage,
+  }))
+);
+const BlogEditorPage = lazy(() =>
+  import("../pages/blog-admin/BlogEditorPage").then((module) => ({
+    default: module.BlogEditorPage,
+  }))
+);
 
 export function routerFactory() {
   return createBrowserRouter([
@@ -125,6 +145,8 @@ export function routerFactory() {
         { path: "atendimentos/adultos", element: <Suspense fallback={null}><AtendimentoPage publico="adultos" /></Suspense> },
         { path: "atendimentos/adolescentes", element: <Suspense fallback={null}><AtendimentoPage publico="adolescentes" /></Suspense> },
         { path: "atendimentos/casais", element: <Suspense fallback={null}><AtendimentoPage publico="casais" /></Suspense> },
+        { path: "blog", element: <Suspense fallback={null}><BlogListPage /></Suspense> },
+        { path: "blog/:slug", element: <Suspense fallback={null}><BlogDetailPage /></Suspense> },
         { path: "duvidas", element: <Suspense fallback={null}><FaqPage /></Suspense> },
         { path: "contato", element: <Suspense fallback={null}><ContactPage /></Suspense> },
         { path: "politica-de-privacidade", element: <PrivacyPolicy /> },
@@ -150,6 +172,9 @@ export function routerFactory() {
             { path: "pacientes/novo", element: <LazyRoute><NovoPaciente /></LazyRoute> },
             { path: "pacientes/:patientId", element: <LazyRoute><PacienteDetalhe /></LazyRoute> },
             { path: "pacientes/:patientId/editar", element: <LazyRoute><EditarProntuario /></LazyRoute> },
+            { path: "/conteudos", element: <LazyRoute><BlogAdminPage /></LazyRoute> },
+            { path: "/conteudos/novo", element: <LazyRoute><BlogEditorPage /></LazyRoute> },
+            { path: "/conteudos/:id/editar", element: <LazyRoute><BlogEditorPage /></LazyRoute> },
           ],
         },
       ],

@@ -1,3 +1,4 @@
+import { LatestPosts } from '../blog/LatestPosts';
 import { useEffect } from 'react';
 import { AtendimentoHero } from '../../../../shared/components/AtendimentoPublico/AtendimentoHero';
 import { ConcernsSection } from '../../../../shared/components/AtendimentoPublico/ConcernsSection';
@@ -27,7 +28,10 @@ export function AtendimentoPage({ publico }: { publico: Publico }) {
         <ConcernsSection page={page} />
         <ContactSection />
       </main>
-      <div className="pt-12"><PublicFooter /></div>
+      <div className="pt-12">
+        <LatestPosts />
+        <PublicFooter />
+      </div>
     </div>
   );
 }

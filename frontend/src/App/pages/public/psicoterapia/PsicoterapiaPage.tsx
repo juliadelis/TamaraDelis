@@ -1,3 +1,4 @@
+import { LatestPosts } from '../blog/LatestPosts';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { PublicFooter } from '../../../../shared/components/PublicFooter/PublicFooter';
 import { PublicMenu } from '../../../../shared/components/PublicMenu/PublicMenu';
@@ -52,7 +53,10 @@ export function PsicoterapiaPage() {
         <ModalitiesSection />
         <FaqCtaSection />
       </main>
-      <div className="psico-footer"><PublicFooter /></div>
+      <div className="psico-footer">
+        <LatestPosts />
+        <PublicFooter />
+      </div>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { LatestPosts } from '../blog/LatestPosts';
 import { useEffect, useState } from 'react';
 import { LuMinus, LuPlus } from 'react-icons/lu';
 import { PublicFooter } from '../../../../shared/components/PublicFooter/PublicFooter';
@@ -121,6 +122,7 @@ export function FaqPage() {
         </section>
       </main>
       <div className="bg-[#fff0de] pt-8">
+        <LatestPosts />
         <PublicFooter />
       </div>
     </div>

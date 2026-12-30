@@ -1,0 +1,21 @@
+.public-whatsapp-chatbox {
+  max-height: calc(100vh - 8rem);
+  max-height: calc(100dvh - 8rem);
+}
+
+.public-whatsapp-chatbox > header,
+.public-whatsapp-chatbox > footer {
+  flex-shrink: 0;
+}
+
+.public-whatsapp-chatbox > header + div {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.public-whatsapp-chatbox > header + div > div:has(p) {
+  max-width: 100%;
+}

@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { AboutSection } from './components/AboutSection';
-// import { BlogSection } from '../../../../shared/components/blog_section/BlogSection';
+import { LatestPosts } from '../blog/LatestPosts';
 import { CareGuideSection } from './components/CareGuideSection';
 import { ClosingSection } from './components/ClosingSection';
 import { HeroSection } from './components/HeroSection';
-// import { HOME_BLOG_POSTS } from '../../../../shared/data/blogPosts';
 import { PublicFooter } from '../../../../shared/components/PublicFooter/PublicFooter';
 import { PublicMenu } from '../../../../shared/components/PublicMenu/PublicMenu';
 import './homeAnimations.css';
@@ -64,7 +63,9 @@ export function PublicHome() {
         <HeroSection />
         <AboutSection />
         <CareGuideSection />
-        {/* <BlogSection posts={HOME_BLOG_POSTS} /> */}
+        <div id="conteudos" className="home-blog">
+          <LatestPosts />
+        </div>
         <ClosingSection />
       </main>
       <PublicFooter />

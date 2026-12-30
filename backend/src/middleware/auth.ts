@@ -1,5 +1,14 @@
 import { Request, Response, NextFunction } from 'express';
 import { supabase } from '../services/supabaseClient';
+import type { User } from '@supabase/supabase-js';
+
+declare global {
+  namespace Express {
+    interface Request {
+      user?: User;
+    }
+  }
+}
 
 export const requireAuth = async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -13,7 +22,7 @@ export const requireAuth = async (req: Request, res: Response, next: NextFunctio
     }
 
     // attach user to request
-    (req as any).user = data.user;
+    req.user = data.user;
     return next();
   } catch (err: any) {
     return res.status(500).json({ error: err.message });

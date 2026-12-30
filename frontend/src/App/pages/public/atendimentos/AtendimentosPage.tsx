@@ -1,3 +1,4 @@
+import { LatestPosts } from '../blog/LatestPosts';
 import { useEffect } from 'react';
 import { FiHeart, FiUser, FiUsers } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
@@ -72,7 +73,10 @@ export function AtendimentosPage() {
           </div>
         </section>
       </main>
-      <div className="pt-12"><PublicFooter /></div>
+      <div className="pt-12">
+        <LatestPosts />
+        <PublicFooter />
+      </div>
     </div>
   );
 }

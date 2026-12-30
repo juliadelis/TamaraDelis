@@ -1,3 +1,4 @@
+import { LatestPosts } from '../blog/LatestPosts';
 import { useEffect } from 'react';
 import { FiClock, FiMapPin, FiUser, FiVideo } from 'react-icons/fi';
 import { Atendimento } from '../../../../shared/components/ModalidadePsicoterapia/Atendimento';
@@ -85,7 +86,10 @@ export function ModalidadePage({ modalidade }: { modalidade: Modalidade }) {
         <Atendimento page={page} modalidade={modalidade} />
         <OutraModalidade page={page} />
       </main>
-      <div className="pt-12"><PublicFooter /></div>
+      <div className="pt-12">
+        <LatestPosts />
+        <PublicFooter />
+      </div>
     </div>
   );
 }

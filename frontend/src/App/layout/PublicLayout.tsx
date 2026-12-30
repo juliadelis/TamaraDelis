@@ -1,6 +1,7 @@
 import { lazy, Suspense, useLayoutEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { WHATSAPP_PHONE_NUMBER } from "../../shared/data/contact";
+import "./PublicLayout.css";
 
 const FloatingWhatsApp = lazy(() =>
   import("@digicroz/react-floating-whatsapp").then((module) => ({
@@ -66,12 +67,22 @@ export function PublicLayout() {
             phoneNumber={WHATSAPP_PHONE_NUMBER}
             accountName="Tamara Delis"
             statusMessage="Entre em contato pelo WhatsApp"
-            chatMessage="Olá! Como posso ajudá-lo?"
+            chatMessage="Olá! Seja muito bem-vindo(a)!
+
+É um prazer receber seu contato.
+
+Para que eu possa direcionar melhor seu atendimento, poderia me informar seu nome e sua idade?
+
+Assim que visualizar sua mensagem, retornarei o contato o mais breve possível.
+
+Até logo!
+Psicóloga Tamara Delis"
             placeholder="Digite sua mensagem..."
             notification={false}
             avatar='/img/tamara-delis.jpg'
             allowClickAway
             allowEsc
+            chatboxHeight={540}
             chatboxClassName="public-whatsapp-chatbox"
           />
         </Suspense>

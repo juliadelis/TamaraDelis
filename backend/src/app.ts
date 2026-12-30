@@ -8,6 +8,7 @@ import patientsRouter from './routes/patients';
 import sessionsRouter from './routes/sessions';
 import personalAppointmentsRouter from './routes/personalAppointments';
 import personalFinanceRouter from './routes/personalFinance';
+import blogRouter from './routes/blog';
 
 const app = express();
 
@@ -24,5 +25,6 @@ app.use('/api/patients', patientsRouter);
 app.use('/api/sessions', sessionsRouter);
 app.use('/api/personal-appointments', personalAppointmentsRouter);
 app.use('/api/personal-finance', personalFinanceRouter);
+app.use('/api/blog', blogRouter);
 
 export default app;

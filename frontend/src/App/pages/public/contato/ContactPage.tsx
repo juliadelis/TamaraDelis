@@ -1,3 +1,4 @@
+import { LatestPosts } from '../blog/LatestPosts';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { PublicFooter } from '../../../../shared/components/PublicFooter/PublicFooter';
 import { PublicMenu } from '../../../../shared/components/PublicMenu/PublicMenu';
@@ -45,7 +46,10 @@ export function ContactPage() {
         <ContactHeroSection />
       </div>
       <main><ContactDetailsSection /></main>
-      <div className="contact-footer"><PublicFooter /></div>
+      <div className="contact-footer">
+        <LatestPosts />
+        <PublicFooter />
+      </div>
     </div>
   );
 }

@@ -61,7 +61,7 @@ export function BlogSection({ posts, viewAllHref }: BlogSectionProps) {
         {viewAllHref ? (
           <a
             href={viewAllHref}
-            className="mt-5 inline-flex min-h-10 items-center justify-center rounded-full bg-[#713a20] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#562b18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#713a20]"
+            className="mt-5 inline-flex min-h-10 items-center justify-center rounded-full bg-[#713a20] px-4 py-2 text-[18px] font-semibold text-white transition-colors hover:bg-[#562b18] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#713a20]"
           >
             Ver mais artigos
           </a>

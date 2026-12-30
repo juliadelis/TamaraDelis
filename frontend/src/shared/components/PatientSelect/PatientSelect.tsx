@@ -1,5 +1,3 @@
-import { Dropdown } from 'primereact/dropdown';
-
 type PatientOption = {
   id: string;
   fullName: string;
@@ -29,25 +27,19 @@ export function PatientSelect({
   );
 
   return (
-    <Dropdown
-      value={value || null}
-      options={sortedPatients}
-      optionLabel="fullName"
-      optionValue="id"
-      onChange={(event) => onChange(event.value || '')}
-      filter
-      showClear
-      filterBy="fullName"
-      filterMatchMode="startsWith"
-      filterPlaceholder="Pesquisar por nome"
-      emptyFilterMessage="Nenhum paciente encontrado"
-      emptyMessage="Nenhum paciente cadastrado"
-      placeholder={loading ? 'Carregando pacientes...' : placeholder}
-      loading={loading}
+    <select
+      value={value || ''}
+      onChange={(e) => onChange(e.target.value)}
       disabled={disabled || loading}
-      className={`w-full rounded-md border bg-white text-sm text-[#111111] outline-none [&_.p-dropdown-label]:px-3 [&_.p-dropdown-label]:py-2 ${className}`}
-      panelClassName="text-left text-sm"
+      className={`w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-[#111111] outline-none transition-colors hover:border-gray-400 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 disabled:bg-gray-100 disabled:text-gray-500 ${className}`}
       aria-label="Selecionar paciente"
-    />
+    >
+      <option value="">{loading ? 'Carregando pacientes...' : placeholder}</option>
+      {sortedPatients.map((patient) => (
+        <option key={patient.id} value={patient.id}>
+          {patient.fullName}
+        </option>
+      ))}
+    </select>
   );
 }

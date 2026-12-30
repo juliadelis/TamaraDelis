@@ -1,0 +1,327 @@
+.lex-editor-wrapper {
+  border: 1px solid #d4b8a1;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: white;
+}
+
+.lex-editor-container {
+  flex: 1;
+  position: relative;
+  min-height: 500px;
+}
+
+.lex-editor-input {
+  outline: none;
+  padding: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+  color: #333;
+  min-height: 500px;
+  resize: vertical;
+}
+
+.lex-editor-input h1,
+.lex-editor-input h2,
+.lex-editor-input h3,
+.lex-editor-input h4,
+.lex-editor-input h5,
+.lex-editor-input h6 {
+  font-weight: 700;
+  color: #2c1810;
+  margin: 16px 0 8px 0;
+  line-height: 1.4;
+}
+
+.lex-editor-input h2 {
+  font-size: 24px;
+}
+
+.lex-editor-input h3 {
+  font-size: 20px;
+}
+
+.lex-editor-input h4 {
+  font-size: 18px;
+}
+
+.lex-editor-input p {
+  margin: 8px 0;
+}
+
+.lex-editor-input ul,
+.lex-editor-input ol {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+.lex-editor-input li {
+  margin: 4px 0;
+}
+
+.lex-editor-input blockquote {
+  border-left: 4px solid #8b4513;
+  margin: 12px 0;
+  padding-left: 16px;
+  color: #666;
+  font-style: italic;
+}
+
+.lex-editor-input code {
+  background: #f5f5f5;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #c33;
+}
+
+.lex-editor-input pre {
+  background: #2c3e50;
+  color: #ecf0f1;
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  margin: 12px 0;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.lex-editor-input a {
+  color: #8b4513;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.lex-editor-input a:hover {
+  color: #6b3410;
+}
+
+.lex-editor-placeholder {
+  color: #bbb;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-style: italic;
+  pointer-events: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+}
+
+/* Text Formatting Styles */
+.lex-text-bold {
+  font-weight: 700;
+}
+
+.lex-text-italic {
+  font-style: italic;
+}
+
+.lex-text-underline {
+  text-decoration: underline;
+}
+
+.lex-text-strikethrough {
+  text-decoration: line-through;
+}
+
+.lex-text-code {
+  background: #f5f5f5;
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: #c33;
+}
+
+/* Heading Styles */
+.lex-heading-h2,
+.lex-heading-h3,
+.lex-heading-h4 {
+  font-weight: 700;
+  margin: 16px 0 8px 0;
+  color: #2c1810;
+}
+
+/* List Styles */
+.lex-ul {
+  list-style-type: disc;
+  padding-left: 24px;
+  margin: 8px 0;
+}
+
+.lex-ol {
+  list-style-type: decimal;
+  padding-left: 24px;
+  margin: 8px 0;
+}
+
+.lex-listitem {
+  margin: 4px 0;
+}
+
+.lex-nested-listitem {
+  list-style-type: circle;
+}
+
+/* Quote Style */
+.lex-quote {
+  border-left: 4px solid #8b4513;
+  margin: 12px 0;
+  padding-left: 16px;
+  color: #666;
+  font-style: italic;
+}
+
+/* Code Style */
+.lex-code {
+  background: #2c3e50;
+  color: #ecf0f1;
+  border-radius: 8px;
+  padding: 16px;
+  overflow-x: auto;
+  margin: 12px 0;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Code Highlighting */
+.lex-tokenAttr,
+.lex-tokenAttribute {
+  color: #e6db74;
+}
+
+.lex-tokenAtom {
+  color: #ae81ff;
+}
+
+.lex-tokenBuiltin {
+  color: #66d9ef;
+}
+
+.lex-tokenChar {
+  color: #e6db74;
+}
+
+.lex-tokenClass {
+  color: #a6e22e;
+}
+
+.lex-tokenComment {
+  color: #75715e;
+}
+
+.lex-tokenConstant {
+  color: #ae81ff;
+}
+
+.lex-tokenDeleted {
+  color: #f92672;
+}
+
+.lex-tokenDoctag {
+  color: #fd971f;
+}
+
+.lex-tokenDocumentTag {
+  color: #fd971f;
+}
+
+.lex-tokenEmphasis {
+  font-style: italic;
+}
+
+.lex-tokenEmphasisEm {
+  font-style: italic;
+}
+
+.lex-tokenFunction {
+  color: #a6e22e;
+}
+
+.lex-tokenKeyword {
+  color: #f92672;
+}
+
+.lex-tokenMeta {
+  color: #fd971f;
+}
+
+.lex-tokenName {
+  color: #f8f8f2;
+}
+
+.lex-tokenNumber {
+  color: #ae81ff;
+}
+
+.lex-tokenOperator {
+  color: #f92672;
+}
+
+.lex-tokenPunctuation {
+  color: #f8f8f2;
+}
+
+.lex-tokenRegexp {
+  color: #e6db74;
+}
+
+.lex-tokenSelector {
+  color: #a6e22e;
+}
+
+.lex-tokenString {
+  color: #e6db74;
+}
+
+.lex-tokenTag {
+  color: #f92672;
+}
+
+.lex-tokenTemplate {
+  color: #e6db74;
+}
+
+.lex-tokenType {
+  color: #66d9ef;
+}
+
+.lex-tokenTitle {
+  color: #a6e22e;
+}
+
+.lex-tokenVariable {
+  color: #f8f8f2;
+}
+
+/* Link Style */
+.lex-link {
+  color: #8b4513;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.lex-link:hover {
+  color: #6b3410;
+}
+
+/* Image Style */
+.lex-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+/* Paragraph */
+.lex-paragraph {
+  margin: 0;
+}

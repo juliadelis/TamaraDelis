@@ -1,0 +1,102 @@
+.blog-detail-wrapper {
+  background: #fff0de;
+  color: #14100e;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.blog-detail-page {
+  width: min(90%, 1150px);
+  margin: 0 auto;
+  padding: 72px 0 0;
+  flex: 1;
+  font: 400 18px/1.25 'Montserrat', sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.article-back {
+  display: flex;
+  padding: 6px 16px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 10px;
+  color: #713712;
+  border: 1px solid currentColor;
+  margin: 0 0 20px 10px;
+  justify-self:start;
+}
+
+.article-back:hover {
+  background: #713712;
+  color: white;
+}
+
+
+
+.blog-detail-page h1 {
+  font: 700 46px/1.15 'Inria Serif', Georgia, serif;
+  color: #211e1d;
+  margin-bottom: 16px;
+}
+
+.article-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 10px 0 29px;
+}
+
+.article-author img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.article-cover {
+  width: 100%;
+  aspect-ratio: 1150 / 520;
+  object-fit: cover;
+  border-radius: 35px;
+  margin-bottom: 29px;
+}
+
+.article-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #713712;
+  list-style: none;
+  padding: 0;
+}
+
+.article-topics li {
+  border-radius: 30px;
+  border: 1px solid currentColor;
+  padding: 4px 10px;
+}
+
+.blog-detail-body { margin: 70px 5px 0; }
+.blog-detail-body :is(b, strong, .lex-text-bold) { font-weight: bold; }
+.blog-detail-body p, .blog-detail-body :is(ul,ol) { margin-bottom: 1.25em; }
+.blog-detail-body :is(h2,h3,h4) { font-weight: 700; margin: 1.6em 0 .75em; }
+.blog-detail-body h2 { font-size: 24px; }
+.blog-detail-body h3 { font-size: 20px; }
+.blog-detail-body h4 { font-size: 18px; }
+.blog-detail-body ul { list-style: disc; padding-left: 1.5em; }
+.blog-detail-body ol { list-style: decimal; padding-left: 1.5em; }
+.blog-detail-body li { margin-bottom: .6em; }
+.blog-detail-body a { color: #713712; text-decoration: underline; }
+.blog-detail-body blockquote { border-left: 3px solid #914a21; padding-left: 1em; margin: 1.5em 0; }
+.blog-detail-body pre { white-space: pre-wrap; }
+
+@media (max-width: 900px) {
+  .blog-detail-page { padding: 40px 0 0; font-size: 16px; }
+  .blog-detail-page h1 { font-size: clamp(32px, 5vw, 42px); }
+  .article-cover { border-radius: 22px; aspect-ratio: 16 / 9; margin-bottom: 20px; }
+  .article-topics { gap: 8px; font-size: 14px; }
+  .blog-detail-body { margin: 40px 0 0; line-height: 1.5; }
+  .article-back { margin-left: 0; font-size: 16px; }
+}
+
