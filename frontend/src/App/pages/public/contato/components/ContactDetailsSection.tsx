@@ -8,7 +8,19 @@ const mapUrl = `https://www.google.com/maps?output=embed&q=${encodeURIComponent(
 const contacts = [
   { label: 'WhatsApp', value: '+55 (15) 99669-8484', icon: FaWhatsapp, href: WHATSAPP_URL },
   { label: 'E-mail', value: 'tamaravdelis@gmail.com', icon: FiMail, href: 'mailto:tamaravdelis@gmail.com' },
-  { label: 'Endereço', value: <>R. Aristides Lobo, 224 -<br />Centro, Itapetininga - SP</>, icon: FiMapPin, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}` },
+  {
+    label: 'Endereço',
+    value: (
+      <>
+        R. Aristides Lobo, 224 -<br />Centro, Itapetininga - SP
+        <span className="mt-3 block border-t border-[#713a20]/30 pt-3">
+          Rua Esmeraldo Tarquinio - Campolim/Sorocaba.
+        </span>
+      </>
+    ),
+    icon: FiMapPin,
+    href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
+  },
 ];
 
 export function ContactDetailsSection() {

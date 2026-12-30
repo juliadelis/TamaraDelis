@@ -14,7 +14,7 @@ export function HeroSection() {
           Psicoterapia presencial e online.
         </p>
         <p className="home-enter home-enter-delay-2 mt-4 md:mt-8 max-w-xs text-[20px] leading-relaxed text-[#17232c] sm:mt-12 ">
-          Psicologia para <b>você.</b> O diálogo transcende e <b>cura.</b>
+           Um espaço para falar, pensar e compreender.
         </p>
         <a
           href={WHATSAPP_URL}

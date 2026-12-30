@@ -48,7 +48,7 @@ export function LatestPosts({ posts }: { posts?: Preview[] }) {
     <section className="article-latest" aria-labelledby="latest-title">
       <div className="latest-inner">
         <div className="latest-intro">
-          <h2 id="latest-title">Um espaço para compreender, refletir e se cuidar</h2>
+          <h3 className="font-inria text-[33px] font-bold" id="latest-title">Um espaço para compreender, refletir e se cuidar</h3>
           <p>Conteúdos sobre saúde emocional, relacionamentos e os desafios da vida cotidiana. Um espaço para encontrar informação, ampliar o autoconhecimento e descobrir novas formas de olhar para aquilo que você sente.</p>
         </div>
         <div className="article-grid text-left">

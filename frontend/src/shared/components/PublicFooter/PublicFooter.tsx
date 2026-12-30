@@ -28,8 +28,14 @@ export function PublicFooter() {
            
             Andar 4 - sala 404
             <br />
+
+            <br />
+            Rua Esmeraldo Tarquinio - Campolim/Sorocaba.
+                  <br />
+                         <br />
             Presencial em Itapetininga e Sorocaba
             <br />
+           
             Atendimento online
           </p>
         </div>
