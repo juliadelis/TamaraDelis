@@ -5,6 +5,37 @@
 
 
 
+.about-links-inner {
+  width: min(88%, 1120px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  overflow-wrap: anywhere;
+}
+
+.about-links-inner ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-links-inner a {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.about-links-inner a > span {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .about-links-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 56px;
+  }
+}
+
 .about-hero-inner,
 .about-purpose-inner,
 .about-education-inner,
